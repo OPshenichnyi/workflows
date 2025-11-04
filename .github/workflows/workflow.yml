@@ -1,0 +1,21 @@
+name: Reusable Workflow
+on:
+    workflow_call:
+        secrets:
+          PASSWORD:
+              description: "Password description"
+              required: true
+
+jobs:
+    console-log:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Print password 
+              run: echo '${{ secrets.PASSWORD }}'
+            - name: Print GitHub
+              run: echo '${{toJSON(github}}'
+    checkout:
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+        - run: Ls -a
