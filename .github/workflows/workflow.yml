@@ -1,4 +1,5 @@
 name: Reusable Workflow
+
 on:
     workflow_call:
         secrets:
@@ -13,9 +14,9 @@ jobs:
             - name: Print password 
               run: echo '${{ secrets.PASSWORD }}'
             - name: Print GitHub
-              run: echo '${{toJSON(github}}'
+              run: echo '${{ toJSON(github) }}'  
     checkout:
       runs-on: ubuntu-latest
       steps:
         - uses: actions/checkout@v4
-        - run: Ls -a
+        - run: ls -a  
